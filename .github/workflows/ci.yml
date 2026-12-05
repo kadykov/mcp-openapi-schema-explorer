@@ -19,7 +19,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
 
       - name: Setup Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: lts/* # Match Dockerfile
           cache: 'npm'
@@ -41,7 +41,7 @@ jobs:
         if: always() # Upload even if previous steps fail
 
       - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@f9fe539f5290016afa014f8ef31597d3a61c2dea
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
         # fail_ci_if_error: true # Optional: fail CI if upload fails
@@ -56,7 +56,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
 
       - name: Setup Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: lts/* # Match Dockerfile and test job
           cache: 'npm'
@@ -73,12 +73,12 @@ jobs:
 
       # Static code analysis with CodeQL (Keep separate as it's not in justfile)
       - name: Initialize CodeQL
-        uses: github/codeql-action/init@f3c49fd1ef3281abc41069b3dd22807a60c963f6
+        uses: github/codeql-action/init@7bac640ac6f64ac363059485c29a32930e1abf66
         # Auto-detect languages: javascript, typescript
         # queries: +security-extended # Optional: run more queries
 
       - name: Perform CodeQL Analysis
-        uses: github/codeql-action/analyze@f3c49fd1ef3281abc41069b3dd22807a60c963f6
+        uses: github/codeql-action/analyze@7bac640ac6f64ac363059485c29a32930e1abf66
 
   release:
     name: Release
@@ -98,7 +98,7 @@ jobs:
           persist-credentials: false
 
       - name: Setup Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: lts/* # Match Dockerfile and other jobs
           cache: 'npm'
@@ -107,7 +107,7 @@ jobs:
         run: npm ci --include=dev
 
       - name: Semantic Release
-        uses: cycjimmy/semantic-release-action@b12c8f6015dc215fe37bc154d4ad456dd3833c90
+        uses: cycjimmy/semantic-release-action@ad51787758d9654d5a75150a89a6fa9b3ccef95e
         with:
           extra_plugins: |
             @semantic-release/changelog
